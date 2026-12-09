@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Button Detector</title>
+<style>
+  body { margin:0; min-height:100vh; background:#3a070b; color:#ffdc93; font:600 18px system-ui,sans-serif; padding:24px; user-select:none }
+  h1 { margin:0 0 8px } #count { font-size:64px } li { font:16px Consolas,monospace; color:#fff }
+</style>
+<h1>Button Detector</h1>
+<p>1. Click once anywhere on this page. 2. Press your button 3 times, slowly.</p>
+<div id="count">0 signals</div>
+<ol id="list"></ol>
+<script>
+  window.inputLog = []
+  const start = performance.now()
+  function add(type, detail) {
+    const entry = { t: Math.round(performance.now() - start), type, ...detail }
+    inputLog.push(entry)
+    document.querySelector('#count').textContent = inputLog.length + ' signals'
+    const li = document.createElement('li')
+    li.textContent = JSON.stringify(entry)
+    document.querySelector('#list').prepend(li)
+    fetch('/inputlog.json', { method: 'PUT', body: JSON.stringify(inputLog) }).catch(() => {})
+  }
+  for (const type of ['keydown', 'keyup']) addEventListener(type, (e) => { e.preventDefault(); add(type, { key: e.key, code: e.code, repeat: e.repeat }) })
+  for (const type of ['mousedown', 'mouseup']) addEventListener(type, (e) => add(type, { button: e.button, x: e.clientX, y: e.clientY }))
+  addEventListener('wheel', (e) => add('wheel', { dy: e.deltaY }))
+  addEventListener('contextmenu', (e) => e.preventDefault())
+  addEventListener('gamepadconnected', (e) => add('gamepadconnected', { id: e.gamepad.id }))
+  const held = new Set()
+  setInterval(() => {
+    for (const pad of navigator.getGamepads()) {
+      if (!pad) continue
+      pad.buttons.forEach((b, i) => {
+        const key = pad.index + ':' + i
+        if (b.pressed && !held.has(key)) { held.add(key); add('gamepad', { id: pad.id, button: i }) }
+        if (!b.pressed && held.delete(key)) add('gamepadup', { button: i })
+      })
+      pad.axes.forEach((v, i) => {
+        const key = pad.index + ':axis' + i
+        if (Math.abs(v) > 0.6 && Math.abs(v) <= 1.01 && !held.has(key)) { held.add(key); add('axis', { axis: i, value: +v.toFixed(2) }) }
+        if (Math.abs(v) < 0.3) held.delete(key)
+      })
+    }
+  }, 16)
+</script>
+</html>

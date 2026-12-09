@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Catch the Candy Cane</title>
+<link rel="stylesheet" href="/fonts/cinzel/700.css">
+<link rel="stylesheet" href="/fonts/montserrat/700.css">
+<link rel="stylesheet" href="/fonts/lobster/400.css">
+<link rel="icon" href="title.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="edge"></div>
+<div id="hud">
+  <div class="chip timer"><span>Time left</span><div id="dial"><b id="time">30</b></div></div>
+  <div class="chip"><span>Score</span><p class="score"><b id="score">0</b> / <i id="target">30</i></p></div>
+</div>
+<p id="banner"></p>
+
+<section id="title" class="glass">
+  <div class="logo"><img src="title.png" alt="Falling Candy Cane Catch"></div>
+  <ul class="steps"><li><b>1</b>Move the ring with the joystick</li><li><b>2</b><span>Press when it turns <em>green</em></span></li><li><b>3</b>Catch only candy canes</li></ul>
+  <div class="go">Press the button to start</div>
+</section>
+
+<section id="result" class="glass">
+  <h1 id="resultTitle"></h1>
+  <b id="resultScore"></b>
+  <p id="resultText"></p>
+  <div class="go">Press the button to continue</div>
+</section>
+
+<p id="loading">Loading the North Pole…</p>
+<script type="module" src="main.js"></script>
+<script src="snowfall.js"></script>
+<script src="music.js"></script>
+<script src="splash.js"></script>
+</body>
+</html>

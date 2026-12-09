@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USB joystick check</title>
+<style>body{margin:0;padding:4vh 5vw;background:#2a0206;color:#fffbe9;font:600 20px system-ui,sans-serif}h1{margin:0 0 2vh}#now{font-size:clamp(24px,4vw,48px);color:#ffd36a;min-height:1.4em}pre{white-space:pre-wrap;font-size:16px;opacity:.85}a{display:inline-block;background:#ffd36a;color:#2a0206;padding:12px 24px;border-radius:8px;text-decoration:none}#keyboard{min-height:1.5em}</style>
+<h1>USB joystick check</h1>
+<p>Plug in the joystick, then press a numbered button once to activate it. Try every direction and button.</p>
+<div id="now" role="status" aria-live="polite">Waiting for the joystick…</div>
+<pre id="raw"></pre>
+<p id="keyboard">Keyboard encoders: press an arrow key, Space or Enter to check it.</p>
+<p><a href="/">Play game</a></p>
+<p>Command+Q quits. If nothing appears, bring this window to the front and press the joystick button again. Wire buttons to numbered connectors, not MODE.</p>
+<script type="module">
+import { getPads, decodePad } from './controller.js'
+const now = document.querySelector('#now'), raw = document.querySelector('#raw')
+setInterval(() => {
+  if (!navigator.getGamepads) { now.textContent = 'Gamepad support unavailable. Open this page in Chrome.'; return }
+  const pads = getPads()
+  if (!pads.length) {
+    now.textContent = 'No joystick detected. Connect it and press a numbered button.'
+    raw.textContent = ''
+    return
+  }
+  const seen = new Set(), details = []
+  for (const p of pads) {
+    const input = decodePad(p)
+    if (input.x < -0.5) seen.add('Left'); if (input.x > 0.5) seen.add('Right')
+    if (input.y < -0.5) seen.add('Up'); if (input.y > 0.5) seen.add('Down')
+    p.buttons.forEach((b, i) => b.pressed && seen.add('Button ' + (i + 1)))
+    details.push(p.id, 'mapping: ' + (p.mapping || 'USB arcade / generic'), 'axes: ' + p.axes.map((a, i) => i + '=' + a.toFixed(2)).join('  '))
+  }
+  now.textContent = [...seen].join(' + ') || 'Connected. Nothing pressed.'
+  raw.textContent = details.join('\n')
+}, 50)
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.code === 'Tab') return
+  e.preventDefault()
+  document.querySelector('#keyboard').textContent = 'Keyboard input: ' + e.code
+})
+</script></html>

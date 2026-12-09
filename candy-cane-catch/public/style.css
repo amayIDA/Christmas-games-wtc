@@ -1,0 +1,63 @@
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent }
+html,body { height:100%; overflow:hidden; background:#4a0308; color:#fff6e4; font-family:Montserrat,system-ui,sans-serif; font-weight:700; user-select:none; touch-action:none }
+canvas { display:block }
+
+/* glass panels without backdrop-filter, which stutters over a moving 3D scene on weak GPUs */
+.glass, .chip {
+  background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(130,10,20,.78) 40%,rgba(50,2,8,.9));
+  border:2px solid rgba(255,214,140,.75);
+  box-shadow:0 18px 45px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.glass {
+  position:fixed; left:50%; top:4vh; width:min(62vw,760px); padding:2.6vh 3vw;
+  display:flex; flex-direction:column; align-items:center; gap:1.4vh; text-align:center; border-radius:28px;
+  transform:translate(-50%,-30px); opacity:0; visibility:hidden; transition:.35s ease;
+}
+.glass.show { transform:translate(-50%,0); opacity:1; visibility:visible }
+#result.won { box-shadow:0 0 70px rgba(255,206,110,.75), inset 0 0 40px rgba(255,214,140,.3) }
+h1 { font:700 clamp(24px,6.4vh,64px) Cinzel,serif; color:#ffdc93; text-transform:uppercase; text-shadow:0 2px 14px rgba(0,0,0,.5) }
+.glass p { font-size:clamp(12px,2.3vh,22px) }
+em { font-style:normal; color:#5dff9a }
+.go { padding:1.4vh 3vw; border-radius:99px; font-size:clamp(14px,2.8vh,28px); letter-spacing:.1em; text-transform:uppercase;
+  background:linear-gradient(180deg,#ff4a5f,#b90f28); border:2px solid #ffe6b0; animation:pulse 1.4s ease-in-out infinite }
+@keyframes pulse { 50% { transform:scale(1.05) } }
+#resultScore { font-size:clamp(40px,11vh,110px); line-height:1; color:#fff }
+
+/* gold frame round the whole screen */
+#edge { position:fixed; inset:0; pointer-events:none; border:1.6vh solid transparent;
+  border-image:linear-gradient(135deg,#fff0b8,#c9892b 25%,#ffd97a 50%,#a86a18 75%,#ffe9a8) 1;
+  box-shadow:inset 0 0 0 .4vh rgba(255,225,150,.5), inset 0 0 8vh rgba(0,0,0,.55) }
+
+#hud { position:fixed; inset:4vh 3vw auto; display:flex; justify-content:space-between; align-items:flex-start; opacity:0; transition:opacity .3s; pointer-events:none }
+#hud.show { opacity:1 }
+.chip { padding:1.2vh 1.6vw; border-radius:2.4vh; text-align:center }
+.chip span { display:block; font-size:clamp(11px,2.2vh,22px); letter-spacing:.2em; text-transform:uppercase }
+.timer { display:flex; flex-direction:column; align-items:center; gap:.8vh }
+#dial { --left:360deg; width:12vh; height:12vh; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(closest-side,#5a040a 76%,transparent 78%), conic-gradient(#ff3a3a var(--left),rgba(255,255,255,.18) 0) }
+#dial b { font-size:5.6vh; font-variant-numeric:tabular-nums }
+#dial.hurry { animation:pulse .5s infinite }
+.score { font-size:6vh; min-width:15vw; font-variant-numeric:tabular-nums }
+.score i { font-style:normal; font-size:.7em; color:#ffdc93 }
+
+#banner { position:fixed; left:0; right:0; top:22vh; text-align:center; font-size:clamp(36px,10vh,100px); text-shadow:0 4px 18px rgba(0,0,0,.65); opacity:0; pointer-events:none }
+#banner.pop { animation:pop .8s ease-out }
+@keyframes pop { 0% { opacity:0; transform:scale(.4) } 20% { opacity:1; transform:scale(1.15) } 70% { opacity:1; transform:scale(1) } 100% { opacity:0; transform:translateY(-4vh) } }
+#loading { position:fixed; inset:0; display:grid; place-items:center; font-family:Cinzel,serif; font-size:24px }
+
+#banner { font-family:Lobster,cursive; font-weight:400 }
+.score, #resultScore, #dial b { font-family:Lobster,cursive; font-weight:400 }
+.chip span { margin-top:1vh }
+.chip { padding-top:1.8vh }
+.glass { padding-top:4.5vh }
+#title .logo { width:min(100%,82vh) }
+
+/* cards sit in the middle of the screen with the wall dimmed behind them */
+.glass { top:50%; width:min(70vw,860px); transform:translate(-50%,-46%) scale(.94) }
+.glass.show { transform:translate(-50%,-50%) }
+#title.show, #result.show { box-shadow:0 0 0 5px rgba(86,36,0,.75), 0 18px 45px rgba(0,0,0,.45), 0 0 0 100vmax rgba(24,0,6,.42) }
+#result.show.won { box-shadow:0 0 0 5px #ffd36a, 0 0 70px rgba(255,206,110,.8), 0 0 0 100vmax rgba(24,0,6,.42) }
+#title .logo { width:min(100%,76vh) }
+.steps { list-style:none; display:flex; gap:1vw; width:100% }
+.steps li { flex:1; display:flex; flex-direction:column; align-items:center; gap:.6vh; padding:1.2vh 1vw; border-radius:2vh; background:rgba(0,0,0,.28); border:1px solid rgba(255,236,197,.35); font-size:clamp(12px,2.1vh,20px) }
+.steps b { font:400 clamp(18px,3.4vh,34px) Lobster,cursive; color:#ffd36a }

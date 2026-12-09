@@ -1,0 +1,16 @@
+# Dependencies and downloaded runtimes
+**/node_modules/
+**/.node-mac/
+**/.node-win/
+**/.node/
+
+# Local macOS files and installed-app shortcut
+.DS_Store
+._*
+/Christmas Games Hub.app
+
+# Logs and local configuration
+*.log
+.env
+.env.*
+!.env.example

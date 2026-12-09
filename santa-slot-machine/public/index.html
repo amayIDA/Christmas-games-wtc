@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Santa's Slots</title>
+<link rel="stylesheet" href="/fonts/cinzel/700.css">
+<link rel="stylesheet" href="/fonts/montserrat/700.css">
+<link rel="stylesheet" href="/fonts/lobster/400.css">
+<link rel="icon" href="title.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="vignette"></div>
+<div class="bar top"></div>
+<div class="bar bottom"></div>
+<div id="flash"></div>
+
+<section id="title" class="glass">
+  <div class="logo"><img src="title.png" alt="Santa's Slot Machine"></div>
+  <p>Match three Nice icons to win</p>
+  <button id="start" class="btn">Start</button>
+</section>
+
+<section id="hud" class="glass">
+  <h2>Pull the lever!</h2>
+  <p>Joystick down, swipe down, or tap</p>
+  <button id="pull" class="btn">▼ Pull ▼</button>
+  <p id="tries"></p>
+</section>
+
+<section id="result" class="glass">
+  <h2 id="resultTitle"></h2>
+  <div id="icons"></div>
+  <p id="resultText"></p>
+  <button id="next" class="btn"></button>
+</section>
+
+<p id="loading">Waking the elves…</p>
+<script type="module" src="main.js"></script>
+<script src="snowfall.js"></script>
+<script src="music.js"></script>
+<script src="splash.js"></script>
+</body>
+</html>
