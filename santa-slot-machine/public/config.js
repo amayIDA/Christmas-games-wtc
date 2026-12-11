@@ -1,6 +1,6 @@
 // Change these to tune the game, then reload.
 export const CONFIG = {
-  winChance: 0.35, // three matching NICE icons
+  winChance: 0.05, // 1 in 20 spins on average: three matching NICE icons
   naughtyChance: 0.08, // three matching NAUGHTY icons (a funny result, not a win)
   nearMissChance: 0.4, // of the other spins, how often two icons match
   triesPerPlayer: 3, // the turn ends early on a win

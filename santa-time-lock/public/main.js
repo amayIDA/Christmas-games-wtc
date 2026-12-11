@@ -83,13 +83,13 @@ function stop(at) {
   // judge exactly what is shown on the display
   const seconds = Math.floor((Math.min(at - startedAt, CONFIG.maxSeconds * 1000) / 1000) * 100 + 1e-6) / 100
   const off = Math.abs(seconds - CONFIG.target)
-  const win = off <= CONFIG.winWithin + 1e-9
+  const win = seconds === CONFIG.target
   state = win ? 'win' : 'lose'
   if (off < best) { best = off; sessionStorage.setItem('best', best) }
   set.color(win ? 'green' : 'red'); set.time(seconds); set.setButton('Play', 'Again')
   if (win) {
     set.label('Perfect timing!', GREEN)
-    set.say(off < 0.005 ? 'Perfect lock!' : 'You win!', "Santa's sleigh leaves on time", GREEN)
+    set.say('Perfect lock!', "Santa's sleigh leaves on time", GREEN)
     flash('green'); sound.clunk()
     stoppedAt += REWARD_SECONDS * 1000 // presses wait for the celebration
     reward({
