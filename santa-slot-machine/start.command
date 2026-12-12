@@ -50,7 +50,7 @@ for f in three/build/three.module.js @fontsource/cinzel/package.json @fontsource
   if [ ! -f "node_modules/$f" ]; then
     command -v npm >/dev/null 2>&1 || fail "Dependencies are missing. Install Node.js with npm from https://nodejs.org, then try again."
     say "[2/3] Installing dependencies (first run needs internet)..."
-    npm install --omit=dev --no-audit --no-fund || fail "npm install failed"
+    npm ci --omit=dev --no-audit --no-fund || fail "npm ci failed"
     break
   fi
 done

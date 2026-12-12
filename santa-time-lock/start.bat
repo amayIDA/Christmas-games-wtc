@@ -31,7 +31,7 @@ if not exist node_modules\@fontsource\lobster\package.json goto install
 goto have_deps
 :install
 echo [2/3] Installing dependencies (first run only, needs internet)...
-call npm install --omit=dev --no-audit --no-fund
+call npm ci --omit=dev --no-audit --no-fund
 if %errorlevel% neq 0 goto fail
 :have_deps
 echo [2/3] Dependencies ready

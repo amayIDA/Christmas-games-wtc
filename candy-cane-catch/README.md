@@ -5,7 +5,7 @@
 ## Controls
 - **Joystick** (or arrow keys / WASD): move the gold ring.
 - **Any joystick button** (or Space): catch what is inside the ring. It turns green over a candy cane.
-- Only candy canes score; catching anything else loses a point. Reach 30 before the time runs out.
+- Only candy canes score; catching anything else loses a point. Reach 40 before the time runs out.
 
 The game window must be in front for the joystick to register. On a USB joystick board, wire
 the button to a numbered K connector, not MODE.

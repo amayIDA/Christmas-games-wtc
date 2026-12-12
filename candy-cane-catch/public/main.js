@@ -60,7 +60,8 @@ function resize() {
 
 /* ---------- falling items, in columns so they never overlap ---------- */
 const items = buildItems()
-const GAP = 12.75, TOP = 11, SPAN = GAP * 2 // two per column, wrapping from bottom to top
+const GAP = 21.25 // 25% fewer visible items on average than with 15.9375 spacing
+const TOP = 11, SPAN = GAP * 2 // two per column, wrapping from bottom to top
 const falling = []
 for (let col = 0; col < 8; col++) {
   for (let row = 0; row < 2; row++) {
