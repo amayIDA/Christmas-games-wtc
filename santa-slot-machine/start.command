@@ -27,11 +27,18 @@ case "$MODE" in
 esac
 say ""; say "  Santa’s Slot Machine"; say ""
 
-# Finder does not inherit your Terminal PATH. Also recognize the bundled Codex Node.
-export PATH="$PWD/.node-mac/bin:/opt/homebrew/bin:/usr/local/bin:$PATH:/Applications/ChatGPT.app/Contents/Resources"
-node_ok() { command -v node >/dev/null 2>&1 && node -e "process.exit(+process.versions.node.split('.')[0]>=18?0:1)" >/dev/null 2>&1; }
-if ! node_ok; then
-  say "[1/3] Installing Node.js locally (first run needs internet)..."
+# Finder and the Hub can have a limited PATH. Check for npm before restoring dependencies.
+export PATH="$PWD/.node-mac/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+NEEDS_DEPS=0
+for f in three/build/three.module.js @fontsource/cinzel/package.json @fontsource/montserrat/package.json @fontsource/lobster/package.json; do
+  if [ ! -f "node_modules/$f" ]; then NEEDS_DEPS=1; break; fi
+done
+runtime_ok() {
+  node -e "process.exit(+process.versions.node.split('.')[0]>=18?0:1)" >/dev/null 2>&1 &&
+    { [ "$NEEDS_DEPS" = 0 ] || npm --version >/dev/null 2>&1; }
+}
+if ! runtime_ok; then
+  say "[1/3] Installing Node.js and npm locally (first run needs internet)..."
   ARCH=x64; [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ] && ARCH=arm64
   BASE="https://nodejs.org/dist/latest-v22.x"
   TEMP=$(mktemp -d) || fail "could not create a temporary folder"
@@ -43,17 +50,13 @@ if ! node_ok; then
   mkdir -p .node-mac || fail "could not create .node-mac"
   tar -xzf "$TEMP/$FILE" -C .node-mac --strip-components=1 || fail "could not unpack Node.js"
   hash -r
-  node_ok || fail "Node.js will not run. Install it from https://nodejs.org and try again."
+  runtime_ok || fail "Node.js or npm could not run. Install Node.js with npm from https://nodejs.org and try again."
 fi
 say "[1/3] Node.js ready"
-for f in three/build/three.module.js @fontsource/cinzel/package.json @fontsource/montserrat/package.json @fontsource/lobster/package.json; do
-  if [ ! -f "node_modules/$f" ]; then
-    command -v npm >/dev/null 2>&1 || fail "Dependencies are missing. Install Node.js with npm from https://nodejs.org, then try again."
-    say "[2/3] Installing dependencies (first run needs internet)..."
-    npm ci --omit=dev --no-audit --no-fund || fail "npm ci failed"
-    break
-  fi
-done
+if [ "$NEEDS_DEPS" = 1 ]; then
+  say "[2/3] Installing dependencies (first run needs internet)..."
+  npm ci --omit=dev --no-audit --no-fund || fail "Could not install dependencies. See the npm error above."
+fi
 say "[2/3] Dependencies ready"
 
 # Reuse only this game's server. Never terminate an unrelated app on its port.
